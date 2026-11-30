@@ -76,8 +76,8 @@ export const ABOUT = {
 }
 
 export const STATS = [
-  { value: '12h00', title: 'Carga horária total', text: '8 semanas de duração.\nEm média, 01h30 por semana.' },
-  { value: '04h30', title: 'Workshops ao vivo', text: 'Obrigatórios.\n+ 07h30 de conteúdos na plataforma (obrigatórios).' },
+  { value: '14h00', title: 'Carga horária total', text: '6 semanas de duração\nEm média, até 3h00 por semana' },
+  { value: '06h00', title: 'Workshops ao vivo', text: '4 encontros (mínimo de 50% ao vivo)\n+ ~08h00 de conteúdos na plataforma (obrigatórios)' },
   { value: '8 Módulos', title: 'Estrutura do curso', text: '8 módulos: um novo tema por semana, explorado em 3 vídeo-aulas curtas e práticas.' },
   { value: '+', title: 'Diferenciais', text: 'Workshops ao vivo, desafios práticos e conteúdo exclusivo.' },
 ]
@@ -110,7 +110,7 @@ export const CLASS_LABEL = 'Turma 5'
 export const STEPS = [
   'Inscrições oficiais',
   'Entrevistas e seleção',
-  'Início da formação (8 semanas)',
+  'Início da formação (6 semanas)',
   'Mentoria com o jovem (12 encontros semanais)',
 ]
 
@@ -152,7 +152,7 @@ export const FAQS = [
   {
     question: 'O que é a Formação Líder Mentor Pulse Mais & Fellipelli?',
     answer:
-      'Uma jornada de aprendizado estruturada para capacitar mentores voluntários. Combina teoria e prática, é 100% online e tem 12h00 de formação, divididas em 8 módulos ao longo de 8 semanas. Em média, 01h30 por semana.',
+      'Uma jornada de aprendizado estruturada para capacitar mentores voluntários. Combina teoria e prática, é 100% online e tem 14h00 de formação, divididas em 8 módulos ao longo de 6 semanas. Em média, até 3h00 por semana.',
   },
   {
     question: 'Quais são os principais benefícios de se tornar um Líder Mentor?',
@@ -195,7 +195,7 @@ export const FAQS = [
   {
     question: 'Qual é a carga horária total da formação?',
     answer:
-      '12h00 ao longo de 8 semanas: 04h30 de workshops ao vivo e 07h30 de conteúdos na plataforma, ambos obrigatórios. Em média, 01h30 por semana.',
+      '14h00 ao longo de 6 semanas: 06h00 de workshops ao vivo, em 4 encontros (mínimo de 50% ao vivo), e ~08h00 de conteúdos obrigatórios na plataforma. Em média, até 3h00 por semana.',
   },
   {
     question: 'Quais são as vantagens de ser um mentor voluntário na Pulse Mais?',
