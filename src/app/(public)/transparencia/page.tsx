@@ -49,26 +49,26 @@ const associationGroups: { title: string; members: Member[] }[] = [
   {
     title: 'Diretoria Executiva',
     members: [
-      { name: 'Eduardo Moura', role: 'Diretor Presidente', quote: 'O que mais me marcou foi a energia das conexões no ambiente.', photo: '', linkedin: '#' },
-      { name: 'Eduardo Moura', role: 'Diretor Presidente', quote: 'O que mais me marcou foi a energia das conexões no ambiente.', photo: '', linkedin: '#' },
-      { name: 'Eduardo Moura', role: 'Diretor Presidente', quote: 'O que mais me marcou foi a energia das conexões no ambiente.', photo: '', linkedin: '#' },
+      { name: 'Eduardo Moura', role: 'Diretor Presidente', bio: 'Impulsionando jovens talentos em tecnologia, com foco em inclusão produtiva e educação.', photo: '/assents/images/foto-edu.png', linkedin: 'https://www.linkedin.com/in/eduardocmoura/' },
+      { name: 'Juliano Fenólio', role: 'Diretor Vice-Presidente', bio: 'Empresário desde 2010, cofundou uma empresa de computação em nuvem. Ex-Unisys e Siemens.', photo: '/assents/images/foto-fenolio.png', linkedin: 'https://www.linkedin.com/in/fenolio/' },
+      { name: 'Luma Piredda', role: 'Diretora Financeira', bio: 'Experiência em contabilidade internacional, gestão financeira e processos em multinacional.', photo: '/assents/images/foto-luma.png', linkedin: 'https://www.linkedin.com/in/luma-piredda/' },
     ],
   },
   {
     title: 'Conselho de Administração',
     members: [
-      { name: 'Thiago Lima', role: 'Conselheiro', quote: 'O que mais me marcou foi a energia das conexões no ambiente.', photo: '', linkedin: '#' },
-      { name: 'Cida Terci', role: 'Conselheira', quote: 'O que mais me marcou foi a energia das conexões no ambiente.', photo: '', linkedin: '#' },
-      { name: 'Clarice Fialho', role: 'Conselheira', quote: 'O que mais me marcou foi a energia das conexões no ambiente.', photo: '', linkedin: '#' },
+      { name: 'Thiago Lima', role: 'Conselheiro', bio: 'Mais de 25 anos em vendas e MBA em Marketing. Voluntário no apoio a jovens de baixa renda.', photo: '/assents/images/foto-thiago.png', linkedin: 'https://www.linkedin.com/in/thiagolimap/' },
+      { name: 'Cida Terci', role: 'Conselheira', bio: 'Executiva de finanças, com mais de 25 anos na Suzano. Conselheira certificada pela FDC.', photo: '/assents/images/foto-cida.png', linkedin: 'https://www.linkedin.com/in/cida-terci/' },
+      { name: 'Clarice Fialho', role: 'Conselheira', bio: 'Executiva em operações, governança e gestão de pessoas. Associada ao IBGC.', photo: '/assents/images/foto-clarice.png', linkedin: 'https://www.linkedin.com/in/clarice-maria/' },
     ],
   },
   {
     title: 'Conselho Fiscal',
     members: [
-      { name: 'Vinicius Bitencourte', role: 'Conselho Fiscal', quote: 'O que mais me marcou foi a energia das conexões no ambiente.', photo: '', linkedin: '#' },
-      { name: 'Paula Tauil', role: 'Conselho Fiscal', quote: 'O que mais me marcou foi a energia das conexões no ambiente.', photo: '', linkedin: '#' },
-      { name: 'João Orlando', role: 'Conselho Fiscal', quote: 'O que mais me marcou foi a energia das conexões no ambiente.', photo: '', linkedin: '#' },
-      { name: 'Diogo Margato', role: 'Conselho Fiscal', quote: 'O que mais me marcou foi a energia das conexões no ambiente.', photo: '', linkedin: '#' },
+      { name: 'Vinicius Bitencourte', role: 'Conselheiro Fiscal', bio: 'Contador e auditor independente (CNAI), com mais de 15 anos de experiência em auditoria.', photo: '/assents/images/foto-vinicius.png', linkedin: 'https://www.linkedin.com/in/vin%C3%ADcius-bitencourt-1115a229/' },
+      { name: 'Paula Tauil', role: 'Conselheira Fiscal', bio: 'Executiva do mercado de real estate, com formação de conselheira pelo IBGC.', photo: '/assents/images/foto-paula.png', linkedin: 'https://www.linkedin.com/in/paula-tauil-15658026/' },
+      { name: 'João Orlando', role: 'Conselheiro Fiscal', bio: 'Mais de 25 anos nas áreas administrativa, financeira e contábil, em telefonia e consultoria.', photo: '/assents/images/foto-orlando.png', linkedin: 'https://www.linkedin.com/in/jolcarneiro/' },
+      { name: 'Diogo Margato', role: 'Conselheiro Fiscal Suplente', bio: 'Executivo com mais de 15 anos em finanças e governança. Sócio-fundador e CFO da Govio.', photo: '/assents/images/foto-diogo.png', linkedin: 'https://www.linkedin.com/in/diogomargato/' },
     ],
   },
 ]
@@ -318,7 +318,7 @@ export default function Transparencia() {
           </div>
         </section>
 
-        {/* Composição da Associação Desktop
+        {/* Composição da Associação Desktop */}
         <section className="w-full mt-[120px] pb-[56px] px-6">
           <div className="max-w-[1200px] mx-auto flex flex-col items-center">
             <h2 className="text-[60px] font-bold text-[#003870] text-center">Composição da Associação</h2>
@@ -332,7 +332,7 @@ export default function Transparencia() {
                   <span className="w-[8px] h-[30px] rounded-full bg-[#FCC41F] shrink-0" />
                   {group.title}
                 </h3>
-                <div className="mt-[36px] grid grid-cols-[repeat(3,358px)] justify-between gap-y-[60px]">
+                <div className="mt-[36px] grid grid-cols-[repeat(2,358px)] xl:grid-cols-[repeat(3,358px)] justify-between gap-y-[60px]">
                   {group.members.map((member, index) => (
                     <MemberCard key={index} {...member} />
                   ))}
@@ -340,7 +340,7 @@ export default function Transparencia() {
               </div>
             ))}
           </div>
-        </section> */}
+        </section>
 
         {/* 2.4 Parceiros Desktop */}
         <section className="w-full mt-[74px] px-6">

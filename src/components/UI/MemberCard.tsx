@@ -4,7 +4,7 @@ import Link from 'next/link'
 export type Member = {
   name: string
   role: string
-  quote: string
+  bio?: string
   photo?: string
   linkedin?: string
 }
@@ -21,7 +21,7 @@ const LinkedinIcon = () => (
   </svg>
 )
 
-export const MemberCard = ({ name, role, quote, photo, linkedin, className = '' }: MemberCardProps) => {
+export const MemberCard = ({ name, role, bio, photo, linkedin, className = '' }: MemberCardProps) => {
   return (
     <div
       className={`w-full max-w-[358px] h-[401px] bg-white border border-[#D9D7D8] rounded-[20px] flex flex-col items-center pt-[35px] pb-[20px] px-[34px] ${className}`}
@@ -41,9 +41,9 @@ export const MemberCard = ({ name, role, quote, photo, linkedin, className = '' 
         {role}
       </span>
 
-      {/* Depoimento */}
+      {/* Mini bio */}
       <p className="mt-[14px] w-full text-[15px] font-normal text-[#003870] leading-[18px] text-left">
-        “ {quote}”
+        {bio}
       </p>
 
       {/* LinkedIn */}
