@@ -123,7 +123,7 @@ export const MobileView = () => (
         </SectionTitle>
         <div className="mt-[32px] w-full grid grid-cols-1 gap-[12px]">
           {STEPS.map((step, index) => (
-            <StepCard key={step} number={index + 1} label={step} layout="horizontal" />
+            <StepCard key={step.label} number={index + 1} {...step} layout="horizontal" />
           ))}
         </div>
         <div className="mt-[32px] w-full flex flex-col sm:flex-row items-center justify-center gap-[16px]">

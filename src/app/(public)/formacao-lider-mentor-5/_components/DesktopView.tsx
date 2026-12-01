@@ -128,7 +128,7 @@ export const DesktopView = () => (
         </SectionTitle>
         <div className="mt-[44px] w-full grid grid-cols-4 gap-[23px]">
           {STEPS.map((step, index) => (
-            <StepCard key={step} number={index + 1} label={step} />
+            <StepCard key={step.label} number={index + 1} {...step} />
           ))}
         </div>
         <div className="mt-[56px] flex gap-[45px]">

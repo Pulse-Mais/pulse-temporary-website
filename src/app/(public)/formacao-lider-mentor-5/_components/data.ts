@@ -76,7 +76,7 @@ export const ABOUT = {
 }
 
 export const STATS = [
-  { value: '14h00', title: 'Carga horária total', text: '6 semanas de duração\nEm média, até 3h00 por semana' },
+  { value: '14h00', title: 'Carga horária total', text: '5 semanas de duração\nEm média, até 3h00 por semana' },
   { value: '06h00', title: 'Workshops ao vivo', text: '4 encontros (mínimo de 50% ao vivo)\n+ ~08h00 de conteúdos na plataforma (obrigatórios)' },
   { value: '8 Módulos', title: 'Estrutura do curso', text: '8 módulos: um novo tema por semana, explorado em 3 vídeo-aulas curtas e práticas.' },
   { value: '+', title: 'Diferenciais', text: 'Workshops ao vivo, desafios práticos e conteúdo exclusivo.' },
@@ -107,11 +107,12 @@ export const PROFILES = [
 // Sessão 5 - Cronograma
 export const CLASS_LABEL = 'Turma 5'
 
-export const STEPS = [
-  'Inscrições oficiais',
-  'Entrevistas e seleção',
-  'Início da formação (6 semanas)',
-  'Mentoria com o jovem (12 encontros semanais)',
+// details: linhas exibidas abaixo do título da etapa
+export const STEPS: { label: string; details: string[] }[] = [
+  { label: 'Inscrições oficiais', details: ['abertas!'] },
+  { label: 'Entrevistas e seleção', details: ['18/01 a 02/02/2027'] },
+  { label: 'Início da formação', details: ['(5 semanas)', '15/03 a 18/04/2027'] },
+  { label: 'Mentoria com o jovem', details: ['12 encontros semanais', '17/05 a 08/08/2027'] },
 ]
 
 // Sessão 6 - Parceria
@@ -152,7 +153,7 @@ export const FAQS = [
   {
     question: 'O que é a Formação Líder Mentor Pulse Mais & Fellipelli?',
     answer:
-      'Uma jornada de aprendizado estruturada para capacitar mentores voluntários. Combina teoria e prática, é 100% online e tem 14h00 de formação, divididas em 8 módulos ao longo de 6 semanas. Em média, até 3h00 por semana.',
+      'Uma jornada de aprendizado estruturada para capacitar mentores voluntários. Combina teoria e prática, é 100% online e tem 14h00 de formação, divididas em 8 módulos ao longo de 5 semanas - em média, até 3h por semana.',
   },
   {
     question: 'Quais são os principais benefícios de se tornar um Líder Mentor?',
@@ -195,7 +196,7 @@ export const FAQS = [
   {
     question: 'Qual é a carga horária total da formação?',
     answer:
-      '14h00 ao longo de 6 semanas: 06h00 de workshops ao vivo, em 4 encontros (mínimo de 50% ao vivo), e ~08h00 de conteúdos obrigatórios na plataforma. Em média, até 3h00 por semana.',
+      '14h00 ao longo de 5 semanas: 06h00 de workshops ao vivo, em 4 encontros (com no mínimo 50% presença ao vivo), e 08h00 de conteúdos obrigatórios na plataforma, em média, até 3h00 por semana.',
   },
   {
     question: 'Quais são as vantagens de ser um mentor voluntário na Pulse Mais?',
