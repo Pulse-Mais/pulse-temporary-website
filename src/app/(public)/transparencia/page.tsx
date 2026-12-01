@@ -141,7 +141,7 @@ export default function Transparencia() {
           </div>
         </section>
 
-        {/* Seção "Composição da Associação"
+         {/* Seção "Composição da Associação" */}
         <section className="w-full flex flex-col items-center mt-[74px] px-4">
           <h2 className="text-[40px] font-bold text-[#003870] text-center leading-tight">
             Composição da <br /> Associação
@@ -163,7 +163,7 @@ export default function Transparencia() {
               </div>
             </div>
           ))}
-        </section> */}
+        </section> 
 
         {/* 2.4 Seção "Empresas Parceiras" */}
         <section className="w-full flex flex-col items-center mt-[74px] px-4">
