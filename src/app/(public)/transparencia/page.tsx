@@ -49,7 +49,7 @@ const associationGroups: { title: string; members: Member[] }[] = [
   {
     title: 'Diretoria Executiva',
     members: [
-      { name: 'Eduardo Moura', role: 'Diretor Presidente', bio: 'Impulsionando jovens talentos em tecnologia, com foco em inclusão produtiva e educação.', photo: '/assents/images/foto-edu.png', linkedin: 'https://www.linkedin.com/in/eduardocmoura/' },
+      { name: 'Eduardo Moura', role: 'Diretor Presidente', bio: 'Empreendedor social, atua há 10 anos em organizações da sociedade civil. Lidera a estratégia, operação e a captação da Pulse Mais.', photo: '/assents/images/foto-edu.png', linkedin: 'https://www.linkedin.com/in/eduardocmoura/' },
       { name: 'Juliano Fenólio', role: 'Diretor Vice-Presidente', bio: 'Empresário desde 2010, cofundou uma empresa de computação em nuvem. Ex-Unisys e Siemens.', photo: '/assents/images/foto-fenolio.png', linkedin: 'https://www.linkedin.com/in/fenolio/' },
       { name: 'Luma Piredda', role: 'Diretora Financeira', bio: 'Experiência em contabilidade internacional, gestão financeira e processos em multinacional.', photo: '/assents/images/foto-luma.png', linkedin: 'https://www.linkedin.com/in/luma-piredda/' },
     ],
@@ -57,7 +57,7 @@ const associationGroups: { title: string; members: Member[] }[] = [
   {
     title: 'Conselho de Administração',
     members: [
-      { name: 'Thiago Lima', role: 'Conselheiro', bio: 'Mais de 25 anos em vendas e MBA em Marketing. Voluntário no apoio a jovens de baixa renda.', photo: '/assents/images/foto-thiago.png', linkedin: 'https://www.linkedin.com/in/thiagolimap/' },
+      { name: 'Thiago Lima', role: 'Conselheiro', bio: 'Mais de 25 anos em vendas e MBA em Marketing. Voluntário e fundador da Pulse Mais no apoio a jovens de baixa renda.', photo: '/assents/images/foto-thiago.png', linkedin: 'https://www.linkedin.com/in/thiagolimap/' },
       { name: 'Cida Terci', role: 'Conselheira', bio: 'Executiva de finanças, com mais de 25 anos na Suzano. Conselheira certificada pela FDC.', photo: '/assents/images/foto-cida.png', linkedin: 'https://www.linkedin.com/in/cida-terci/' },
       { name: 'Clarice Fialho', role: 'Conselheira', bio: 'Executiva em operações, governança e gestão de pessoas. Associada ao IBGC.', photo: '/assents/images/foto-clarice.png', linkedin: 'https://www.linkedin.com/in/clarice-maria/' },
     ],

@@ -111,7 +111,7 @@ export const CLASS_LABEL = 'Turma 5'
 export const STEPS: { label: string; details: string[] }[] = [
   { label: 'Inscrições oficiais', details: ['abertas!'] },
   { label: 'Entrevistas e seleção', details: ['18/01 a 02/02/2027'] },
-  { label: 'Início da formação', details: ['(5 semanas)', '15/03 a 18/04/2027'] },
+  { label: 'Formação Líder Mentor', details: ['(5 semanas)', '15/03 a 18/04/2027'] },
   { label: 'Mentoria com o jovem', details: ['12 encontros semanais', '17/05 a 08/08/2027'] },
 ]
 
@@ -132,7 +132,7 @@ export const TESTIMONIALS = [
   },
   {
     name: 'Maira Ventura',
-    role: 'Sr Solution Customer Success Manager',
+    role: 'Sr Solution Customer Success Manager na SAP',
     photo: '/assents/images/foto-maira-flm5.png',
     quote:
       'Ser mentora na Pulse Mais traduz uma troca super enriquecedora. Acompanhar de perto a evolução de quem está construindo a carreira com tanta vontade de crescer é muito gratificante, e a gente acaba aprendendo tanto quanto ensina. Sem dúvida, uma experiência que transforma a vida de quem participa!',
