@@ -4,7 +4,7 @@
 
 export const MENTOR_FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLScMaWILx5YYEDEQO8_Emb5lFYu9c7mWJ_3GU54O2BnWnaWHSQ/viewform?usp=sharing&ouid=106365533564038717584'
-export const EXECUTIVE_SUMMARY_URL = 'https://drive.google.com/file/d/1a0izwlK2RW-ms6Gv9l1-poQpjFULfC8B/view?usp=sharing'
+export const EXECUTIVE_SUMMARY_URL = 'https://drive.google.com/file/d/1rxuKKhJU9rSmVp_4q_SvabTnm6lJkc65/view'
 
 const WHATSAPP_NUMBER = '5511961870227'
 
@@ -202,6 +202,11 @@ export const FAQS = [
     question: 'Quais são as vantagens de ser um mentor voluntário na Pulse Mais?',
     answer:
       'Você contribui diretamente para que jovens talentos de baixa renda conquistem espaço no mercado de tecnologia, enquanto desenvolve sua liderança e amplia sua rede de conexões.',
+  },
+  {
+    question: 'Existe taxa de inscrição?',
+    answer:
+      'Sim. A taxa é de R$ 300, feita como doação à Pulse Mais via PIX, e só é paga depois que a seleção for confirmada. Quem é inscrito por uma empresa parceira, é doador recorrente pessoa física e/ou conselheiro da Pulse Mais não faz a doação, e quem precisar pode pedir isenção. A taxa não influencia a seleção. Mais detalhes no Sumário Executivo.',
   },
 ]
 

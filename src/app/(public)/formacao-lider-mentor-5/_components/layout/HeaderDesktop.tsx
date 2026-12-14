@@ -1,5 +1,5 @@
 import { ActionButton } from '../ui/ActionButton'
-import { AnchorLink } from '../ui/AnchorLink'
+import { AnchorLink } from '@/components/UI/AnchorLink'
 import { MENTOR_FORM_URL, NAV_ITEMS, anchorId } from '../data'
 
 export const HeaderDesktop = () => (

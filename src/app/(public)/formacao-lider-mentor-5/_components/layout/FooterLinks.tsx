@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import Link from 'next/link'
-import { AnchorLink } from '../ui/AnchorLink'
+import { AnchorLink } from '@/components/UI/AnchorLink'
 import { FOOTER_NAV_ITEMS, SOCIAL_LINKS, anchorId } from '../data'
 
 const linkClass = 'hover:text-[#FFC20E] transition-colors'
