@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { 
   HeaderMobile, 
   FooterMobile, 
@@ -11,6 +11,7 @@ import {
   Link 
 } from "@/app/_local-components/index"
 import { MemberCard, type Member } from "@/components/UI/MemberCard"
+import { EthicsCodeModal } from "./EthicsCodeModal"
 
 // =====================================================================
 // DADOS (CONFIGURAÇÃO)
@@ -77,6 +78,9 @@ export default function Transparencia() {
   // Estados para controlar o botão "Veja Mais" na versão Desktop
   const [isPartnersExpanded, setIsPartnersExpanded] = useState(false)
   const [isSponsorsExpanded, setIsSponsorsExpanded] = useState(false)
+  // Modal do Código de Ética e Conduta
+  const [isEthicsOpen, setIsEthicsOpen] = useState(false)
+  const closeEthics = useCallback(() => setIsEthicsOpen(false), [])
 
   return (
     <>
@@ -139,6 +143,23 @@ export default function Transparencia() {
               
             </Link>
           </div>
+        </section>
+
+        {/* Seção "Código de Ética e Conduta" */}
+        <section className="w-full flex flex-col items-center mt-[74px] px-4">
+          <h2 className="text-[40px] font-bold text-[#003870] text-center leading-tight">
+            Código de Ética <br /> e Conduta
+          </h2>
+          <p className="text-[16px] font-normal text-[#6B6D6E] text-center mt-[8px]">
+            Conheça os princípios e as condutas <br /> que orientam a Pulse Mais.
+          </p>
+          <button
+            type="button"
+            onClick={() => setIsEthicsOpen(true)}
+            className="w-[300px] h-[64px] mt-[30px] rounded-full flex items-center justify-center bg-gradient-to-r from-[#003870] to-[#25B957] text-white text-[20px] font-bold shadow-md hover:brightness-110 transition-all"
+          >
+            Abrir Código de Ética
+          </button>
         </section>
 
          {/* Seção "Composição da Associação" */}
@@ -318,6 +339,23 @@ export default function Transparencia() {
           </div>
         </section>
 
+        {/* Código de Ética e Conduta Desktop */}
+        <section className="w-full mt-[120px] px-6">
+          <div className="max-w-[1200px] mx-auto flex flex-col items-center">
+            <h2 className="text-[60px] font-bold text-[#003870] text-center">Código de Ética e Conduta</h2>
+            <p className="text-[24px] font-normal text-[#6B6D6E] text-center mt-[16px]">
+              Conheça os princípios e as condutas que orientam a Pulse Mais.
+            </p>
+            <button
+              type="button"
+              onClick={() => setIsEthicsOpen(true)}
+              className="w-[373px] h-[72px] mt-[48px] rounded-full flex items-center justify-center bg-gradient-to-r from-[#003870] to-[#25B957] text-white text-[24px] font-bold shadow-md hover:brightness-110 transition-all"
+            >
+              Abrir Código de Ética
+            </button>
+          </div>
+        </section>
+
         {/* Composição da Associação Desktop */}
         <section className="w-full mt-[120px] pb-[56px] px-6">
           <div className="max-w-[1200px] mx-auto flex flex-col items-center">
@@ -435,6 +473,9 @@ export default function Transparencia() {
 
         <FooterDesktop />
       </div>
+
+      {/* Modal do Código de Ética (mobile e desktop) */}
+      {isEthicsOpen && <EthicsCodeModal onClose={closeEthics} />}
     </>
   )
 }
