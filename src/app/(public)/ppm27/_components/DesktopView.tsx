@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import Image from 'next/image'
 import { HeaderDesktop } from './layout/Header'
 import { Footer } from './layout/Footer'
 import { SectionHeader } from './ui/SectionHeader'
@@ -6,7 +7,6 @@ import { PillButton } from './ui/PillButton'
 import { StatCard } from './ui/StatCard'
 import { FeatureCard } from './ui/FeatureCard'
 import { RequirementItem } from './ui/RequirementItem'
-import { NoticeBar } from './ui/Notice'
 import { ProcessStep, StepArrow } from './ui/ProcessStep'
 import { CourseCard } from './ui/CourseCard'
 import { MeetingItem } from './ui/MeetingItem'
@@ -19,13 +19,13 @@ import {
   BENEFITS,
   COURSES,
   CTA,
-  DATES,
   EDITAL,
   FAQ,
   FORMAT,
   HERO,
   IMAGES,
   IMPACT,
+  INVESTORS,
   LINKS,
   MEETINGS,
   PROCESS,
@@ -76,17 +76,7 @@ export const DesktopView = () => (
       </div>
     </section>
 
-    {/* Datas da edição */}
-    <section className="w-full bg-[#EAF6FF]">
-      <div className={`${container} pt-[40px] pb-[40px]`}>
-        <p className="text-[13px] font-semibold uppercase text-[#0B3B73]">{DATES.eyebrow}</p>
-        <div className="mt-[24px] grid grid-cols-4 gap-[24px]">
-          {DATES.items.map((item) => (
-            <StatCard key={item.label} {...item} className="min-h-[128px]" />
-          ))}
-        </div>
-      </div>
-    </section>
+
 
     {/* O que você terá */}
     <section id={SECTION_IDS.sobre} className={`w-full bg-[#0B3B73] ${anchorOffset}`}>
@@ -101,7 +91,7 @@ export const DesktopView = () => (
         <p className="mt-[42px] text-[13px] font-semibold uppercase text-[#FFC20E]">{BENEFITS.dataEyebrow}</p>
         <div className="mt-[24px] grid grid-cols-6 gap-[24px]">
           {BENEFITS.data.map((item) => (
-            <StatCard key={item.label} value={item.value} label={item.label} className="min-h-[129px]" />
+            <StatCard key={item.label} value={item.value} label={item.label} color={item.highlight ? 'yellow' : 'blue'} className="min-h-[129px]" />
           ))}
         </div>
       </div>
@@ -137,7 +127,6 @@ export const DesktopView = () => (
             <FeatureCard key={item.title} {...item} size="lg" className="min-h-[300px]" />
           ))}
         </div>
-        <NoticeBar text={FORMAT.notice} className="mt-[40px] min-h-[82px]" />
       </div>
     </section>
 
@@ -163,8 +152,8 @@ export const DesktopView = () => (
         <SectionHeader eyebrow={COURSES.eyebrow} title={COURSES.title} />
         <p className="mt-[42px] text-[18px] text-[#0B3B73]">{COURSES.text}</p>
         <div className="mt-[40px] grid grid-cols-3 gap-[24px]">
-          {COURSES.items.map((course, index) => (
-            <CourseCard key={course.title} index={index + 1} {...course} className="min-h-[378px]" />
+          {COURSES.items.map((course) => (
+            <CourseCard key={course.title} {...course} className="min-h-[378px]" />
           ))}
         </div>
       </div>
@@ -204,7 +193,7 @@ export const DesktopView = () => (
       </div>
     </section>
 
-    {/* Edital + FAQ */}
+    {/* Edital + Investidores + FAQ */}
     <section id={SECTION_IDS.faq} className={`w-full bg-[#0B3B73] ${anchorOffset}`}>
       <div className={`${container} pt-[96px] pb-[96px]`}>
         <div className="flex flex-col items-center text-center">
@@ -214,7 +203,29 @@ export const DesktopView = () => (
             {EDITAL.button}
           </PillButton>
         </div>
-        <h3 className="mt-[44px] text-[28px] font-bold text-white">{FAQ.title}</h3>
+        {/* Nossos Investidores (cards de logo no padrão da LP do Pulsar) */}
+        <div className="flex flex-col items-center">
+          <h2 className="mt-[80px] text-center text-[44px] font-bold leading-[54px] text-white">{INVESTORS.title}</h2>
+          <div className="mt-[50px] flex w-full flex-wrap justify-center gap-[40px]">
+            {INVESTORS.items.map((investor) => (
+              <div
+                key={investor.name}
+                className="relative flex h-[220px] w-[430px] items-center justify-center overflow-hidden rounded-[15px] bg-white p-[36px]"
+              >
+                <div className="relative h-full w-full">
+                  <Image
+                    src={investor.logo}
+                    alt={investor.name}
+                    fill
+                    className="object-contain"
+                    style={{ transform: `scale(${investor.scale ?? 1})` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <h3 className="mt-[80px] text-[28px] font-bold text-white">{FAQ.title}</h3>
         <FaqList items={FAQ.items} className="mt-[14px]" />
         <div className="mt-[46px] flex flex-col items-center text-center">
           <p className="text-[18px] text-white">{FAQ.contactText}</p>

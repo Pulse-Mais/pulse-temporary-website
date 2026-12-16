@@ -9,8 +9,9 @@
 export const LINKS = {
   // Todo botão com este link abre o modal de pré-inscrição (ver PRE_INSCRICAO abaixo)
   preInscricao: '#pre-inscricao',
-  edital: '#',
-  faleConosco: '#',
+  edital: 'https://canva.link/iffs00yk8wulmkh',
+  // Botão "Fale com a Pulse Mais" (abre o WhatsApp em nova aba)
+  faleConosco: 'https://api.whatsapp.com/send/?phone=5511919677288&text&type=phone_number&app_absent=0',
 }
 
 // ---------------------------------------------------------------------
@@ -44,7 +45,7 @@ export const NAV_ITEMS: { label: string; id: SectionId }[] = [
   { label: 'FAQ', id: SECTION_IDS.faq },
 ]
 
-export const HEADER_CTA = 'pré-inscrição'
+export const HEADER_CTA = 'Pré-inscrição'
 
 // Botão "Fazer pré-inscrição" repetido ao longo da página (vídeo, processo seletivo, cursos, encontros)
 export const CTA = { desktop: 'Fazer minha pré-inscrição', mobile: 'Fazer pré-inscrição' }
@@ -62,21 +63,10 @@ export const HERO = {
     { label: 'Edital de Seleção', href: LINKS.edital },
   ],
   description:
-    'Formação técnica e emocional, mentoria individual e uma rede de oportunidades com bolsas de estudo e vagas de emprego.',
+    'Formação técnica e socioemocional, mentoria individual, preparação para o mercado de trabalho e uma rede de oportunidades com bolsas de estudo e vagas de emprego.',
 }
 
-// ---------------------------------------------------------------------
-// DATAS DA EDIÇÃO
-// ---------------------------------------------------------------------
-export const DATES = {
-  eyebrow: 'Datas da edição 2027',
-  items: [
-    { value: '16/12/26', label: 'Abertura das inscrições' },
-    { value: '26/01/27', label: 'Encerramento das inscrições' },
-    { value: '01/03/2027', label: 'Resultado da seleção' },
-    { value: '08/03/2027', label: 'Início do programa' },
-  ],
-}
+
 
 // ---------------------------------------------------------------------
 // O QUE VOCÊ TERÁ NO PULSE MAIS
@@ -86,26 +76,27 @@ export type IconName = 'monitor' | 'plus' | 'arrow' | 'pin' | 'check' | 'clock'
 
 export const BENEFITS = {
   eyebrow: 'Programa Pulse Mais 2027',
-  title: 'O que você terá no Pulse Mais',
+  title: 'O que você terá no Programa Pulse Mais',
   text: 'Promovemos a inclusão produtiva de jovens em tecnologia, com formação técnica e socioemocional rumo ao emprego e ao ensino superior.',
   items: [
-    { icon: 'monitor', title: 'Formação e cursos', texts: ['Técnica e socioemocional.'] },
+    { icon: 'monitor', title: 'Formação', texts: ['Técnica e socioemocional em 5 cursos.'] },
     { icon: 'plus', title: 'Mentoria individual', texts: ['Orientação de carreira.'] },
     { icon: 'arrow', title: 'Rede de oportunidades', texts: ['Conexão com empresas parceiras.'] },
-    { icon: 'pin', title: 'Encontros presenciais', texts: ['7 encontros aos sábados.'] },
+    { icon: 'pin', title: 'Encontros presenciais', texts: ['7 encontros aos sábados obrigatórios das 9h às 13h.'] },
     { icon: 'check', title: 'Certificação', texts: ['Entrega de certificados na formatura.'] },
     { icon: 'arrow', title: 'Projeto prático', texts: ['Projeto de tecnologia com uso de IA.'] },
   ] as { icon: IconName; title: string; texts: string[] }[],
   dataEyebrow: 'Dados da formação',
   // mobileLabel: texto alternativo usado só no mobile (opcional)
+  // highlight: card em amarelo para destacar (opcional)
   data: [
-    { value: '6 meses', label: 'Duração' },
+    { value: '6 meses', label: 'Duração', highlight: true },
     { value: '92', label: 'Atividades no ciclo' },
     { value: '50', label: 'Aulas síncronas online' },
     { value: '7', label: 'Nº de encontros presenciais', mobileLabel: 'Encontros presenciais' },
     { value: 'Híbrido', label: 'Formato' },
     { value: 'Até 8 h', label: 'Dedicação semanal (2026)' },
-  ] as { value: string; label: string; mobileLabel?: string }[],
+  ] as { value: string; label: string; mobileLabel?: string; highlight?: boolean }[],
 }
 
 // ---------------------------------------------------------------------
@@ -126,9 +117,10 @@ export const REQUIREMENTS = {
   items: [
     'Ter de 17 a 26 anos',
     'Cursar ou ter concluído o ensino médio em escola pública ou como bolsista',
-    'Ter perfil de baixa renda',
+    'Ter perfil de baixa renda (1,5 de renda familiar per capta)',
     'Morar em São Paulo ou na Região Metropolitana',
     'Ter disponibilidade de até 8 h por semana',
+    'Interesse genuino em construir uma carreira em tecnologia.'
   ],
 }
 
@@ -139,11 +131,10 @@ export const FORMAT = {
   eyebrow: 'Formato do programa',
   title: 'Como funciona na prática',
   items: [
-    { icon: 'monitor', title: '01 · Aulas ao vivo', texts: ['Formação técnica e socioemocional.', 'Aulas on-line ao vivo às segundas e quartas.'] },
-    { icon: 'pin', title: '02 · Encontros presenciais', texts: ['Encontros específicos desta modalidade.', '7 encontros presenciais aos sábados.'] },
-    { icon: 'clock', title: '03 · Mentoria e projeto', texts: ['Mentoria individual com profissionais.', 'Projeto prático com inteligência artificial.'] },
-  ] as { icon: IconName; title: string; texts: string[] }[],
-  notice: 'Os encontros presenciais são específicos desta modalidade do Pulse Mais.',
+    { icon: 'monitor', title: '01 · Aulas ao vivo', texts: ['5 cursos de formação técnica e socioemocional.', 'aulas ao vivo segunda e quarta (turma 1) e terça e quinta (turma 2) das 19h às 21h'] },
+    { icon: 'pin', title: '02 · Encontros presenciais', texts: ['7 encontros presenciais aos sábados em diferentes etapas do programa.'] },
+    { icon: 'clock', title: '03 · Mentoria e projeto', texts: ['Mentoria individual com profissionais formados pela Pulse Mais.', 'Projeto prático em grupo para solução de problema real utilizando IA.'] },
+  ] as { icon: IconName; title: string; texts: string[] }[]
 }
 
 // ---------------------------------------------------------------------
@@ -166,18 +157,18 @@ export const PROCESS = {
 export const COURSES = {
   eyebrow: 'Sua jornada de aprendizagem',
   title: 'Cursos',
-  text: 'Cronograma oficial do PPM 2027: 08/03 a 11/09/2027 (27 semanas).',
+  text: 'Cronograma oficial do Programa Pulse Mais 2027: 08/03 a 11/09/2027 (27 semanas).',
   // details: cada item vira uma linha do card
   items: [
     {
       title: 'Ferramentas Digitais para o Trabalho',
       duration: '4 semanas',
-      details: ['Período: 15/03 a 11/04/2027', 'Modalidade: Síncrono online', 'Entrega: desafio prático.'],
+      details: ['Período: 15/03 a 11/04/2027', 'Modalidade: Síncrono online', 'Objetivo: Capacitar os participantes com conhecimentos fundamentais de ferramentas digitais e de produtividade corporativa (Pacote Office e Google Workspace), com foco intensivo no uso de planilhas (Google Sheets/Excel) para análise de dados e gestão de informações'],
     },
     {
       title: 'Fortalecimento Emocional',
       duration: '3 semanas',
-      details: ['Período: 12/04 a 28/04/2027', 'Modalidade: Síncrono online', 'Entrega: mapeamento de competências.'],
+      details: ['Período: 12/04 a 28/04/2027', 'Modalidade: Síncrono online', 'Objetivo: Desenvolver competências socioemocionais, autoconhecimento, inteligência emocional e resiliência em jovens e profissionais, capacitando-os a mapear seus pontos fortes, gerenciar emoções, exercer o protagonismo e navegar com confiança pelas transições do mundo do trabalho.'],
     },
     {
       title: 'Desenvolvimento com IA',
@@ -185,7 +176,7 @@ export const COURSES = {
       details: [
         'Período: 10/05 a 09/08/2027',
         'Modalidade: Híbrido (online + presencial)',
-        'Conteúdo: fundamentos, IA e projeto prático com MVP e Demo Day.',
+        'Objetivo: Capacitar os participantes para compreender os fundamentos da Inteligência Artificial e aplicá-los no desenvolvimento de soluções práticas e projetos reais, promovendo sua inserção e progressão no mercado de trabalho com autonomia, pensamento crítico e postura colaborativa.',
       ],
     },
     {
@@ -194,18 +185,18 @@ export const COURSES = {
       details: [
         'Período: 16/08 a 06/09/2027',
         'Modalidade: Híbrido (online + presencial)',
-        'Conteúdo: currículo, LinkedIn e processos seletivos.',
+        'Objetivo: Capacitar os estudantes para o ingresso e ascensão sustentável no mercado de trabalho, priorizando o setor de tecnologia, por meio do desenvolvimento integrado de competências socioemocionais (soft skills) e técnicas (hard skills).',
       ],
     },
     {
       title: 'Treinamento para Mentoria',
       duration: '1 semana',
-      details: ['Período: 03/05 a 05/05/2027', 'Modalidade: Síncrono online', 'Entrega: alinhamento com mentorados e manual.'],
+      details: ['Período: 03/05 a 05/05/2027', 'Modalidade: Síncrono online', 'Objetivo: alinhamento sobre como ira funcionar as mentorias e explicação do manual do mentorado.'],
     },
     {
       title: 'Mentoria individual',
       duration: '13 semanas',
-      details: ['Período: 10/05 a 08/08/2027', 'Modalidade: Online', '12 encontros e conexão inicial com mentor(a).'],
+      details: ['Período: 10/05 a 08/08/2027', 'Modalidade: Online', 'Objetivo: 12 encontros e conexão inicial com mentor(a).'],
     },
   ],
 }
@@ -220,9 +211,9 @@ export const MEETINGS = {
     { date: '13/03/2027', title: 'Recepção e abertura' },
     { date: '10/04/2027', title: 'Checkpoint 1' },
     { date: '08/05/2027', title: 'Checkpoint 2' },
-    { date: '03/07/2027', title: 'Kick-off do projeto e Discovery' },
-    { date: '07/08/2027', title: 'Demo Day e apresentação final' },
-    { date: '28/08/2027', title: 'Roda de conversa com profissionais de tecnologia' },
+    { date: '03/07/2027', title: 'Kick-off do projeto prático de desenvolvimento com IA' },
+    { date: '07/08/2027', title: 'Demo Day e apresentação final do curso Desenvolvimento com IA' },
+    { date: '28/08/2027', title: 'Roda de conversa com profissionais de tecnologia no curso Mercado de Trabalho' },
     { date: '11/09/2027', title: 'Formatura' },
   ],
 }
@@ -235,12 +226,12 @@ export type CardColor = 'blue' | 'navy' | 'green' | 'yellow'
 
 export const IMPACT = {
   eyebrow: 'Impacto que transforma',
-  title: 'Nosso impacto até dez/2025',
+  title: 'Nosso impacto até nov/2026',
   items: [
-    { value: '+1000', label: 'jovens atingidos', color: 'blue' },
-    { value: '130', label: 'formados', color: 'navy' },
-    { value: '32', label: 'bolsas de estudo', color: 'green' },
-    { value: '+75', label: 'empregados', color: 'yellow' },
+    { value: '+1200', label: 'jovens atingidos', color: 'blue' },
+    { value: '240', label: 'formados', color: 'navy' },
+    { value: '53', label: 'bolsas de estudo', color: 'green' },
+    { value: '+150', label: 'empregados', color: 'yellow' },
   ] as { value: string; label: string; color: CardColor }[],
 }
 
@@ -257,12 +248,23 @@ export const FAQ = {
   // TODO: o design só traz a resposta da 1ª pergunta
   items: [
     { question: 'A formação é gratuita?', answer: 'Sim. A formação é 100% gratuita.' },
-    { question: 'Como são as aulas e os encontros?', answer: '[A DEFINIR]' },
-    { question: 'Ainda posso me inscrever na edição 2027?', answer: '[A DEFINIR]' },
-    { question: 'A formação oferece certificado?', answer: '[A DEFINIR]' },
+    { question: 'Como são as aulas e os encontros?', answer: 'As aulas acontecem de forma on-line ao vivo às segunda e quarta (turma 1) e terça e quinta (turma 2), das 19h às 21h . Os encontros presenciais são obrigatórios e acontecem aos sábados das 9h às 13h' },
+    { question: 'Ainda posso me inscrever na edição 2027?', answer: 'Sim! As pré-inscrições terminam no dia 11/01/2027' },
+    { question: 'A formação oferece certificado?', answer: 'Sim e será entregue na formatura' },
   ],
   contactText: 'Ficou com alguma dúvida?',
   contactButton: 'Fale com a Pulse Mais',
+}
+
+// ---------------------------------------------------------------------
+// NOSSOS INVESTIDORES (mesmo padrão de cards de logo da LP do Pulsar)
+// scale: zoom da logo dentro do card (padrão 1 = logo inteira, centralizada)
+// ---------------------------------------------------------------------
+export const INVESTORS = {
+  title: 'Nossos Investidores',
+  items: [
+    { name: 'SYN', logo: '/assents/logos/syn-logo.svg' },
+  ] as { name: string; logo: string; scale?: number }[],
 }
 
 // No design o texto aparece só no rodapé mobile

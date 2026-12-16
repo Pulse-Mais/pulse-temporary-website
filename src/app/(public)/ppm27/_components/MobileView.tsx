@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { HeaderMobile } from './layout/Header'
 import { Footer } from './layout/Footer'
 import { SectionHeader } from './ui/SectionHeader'
@@ -5,7 +6,6 @@ import { PillButton } from './ui/PillButton'
 import { StatCard } from './ui/StatCard'
 import { FeatureCard } from './ui/FeatureCard'
 import { RequirementItem } from './ui/RequirementItem'
-import { NoticeBar } from './ui/Notice'
 import { ProcessStep, StepArrow } from './ui/ProcessStep'
 import { CourseCard } from './ui/CourseCard'
 import { MeetingItem } from './ui/MeetingItem'
@@ -18,13 +18,13 @@ import {
   BENEFITS,
   COURSES,
   CTA,
-  DATES,
   EDITAL,
   FAQ,
   FORMAT,
   HERO,
   IMAGES,
   IMPACT,
+  INVESTORS,
   LINKS,
   MEETINGS,
   PROCESS,
@@ -61,17 +61,6 @@ export const MobileView = () => (
       </div>
     </section>
 
-    {/* Datas da edição */}
-    <section className="w-full bg-[#EAF6FF]">
-      <div className={`${container} py-[32px]`}>
-        <p className="text-[13px] font-semibold uppercase text-[#0B3B73]">{DATES.eyebrow}</p>
-        <div className="mt-[20px] grid grid-cols-2 gap-[17px]">
-          {DATES.items.map((item) => (
-            <StatCard key={item.label} {...item} className="min-h-[107px]" />
-          ))}
-        </div>
-      </div>
-    </section>
 
     {/* O que você terá */}
     <section id={anchorId(SECTION_IDS.sobre, true)} className={`w-full bg-[#0B3B73] ${anchorOffset}`}>
@@ -86,7 +75,7 @@ export const MobileView = () => (
         <p className="mt-[34px] text-[13px] font-semibold uppercase text-[#FFC20E]">{BENEFITS.dataEyebrow}</p>
         <div className="mt-[16px] grid grid-cols-2 gap-[17px]">
           {BENEFITS.data.map((item) => (
-            <StatCard key={item.label} value={item.value} label={item.mobileLabel ?? item.label} className="min-h-[107px]" />
+            <StatCard key={item.label} value={item.value} label={item.mobileLabel ?? item.label} color={item.highlight ? 'yellow' : 'blue'} className="min-h-[107px]" />
           ))}
         </div>
       </div>
@@ -124,7 +113,6 @@ export const MobileView = () => (
             <FeatureCard key={item.title} {...item} size="lg" />
           ))}
         </div>
-        <NoticeBar text={FORMAT.notice} className="mt-[32px] py-[24px]" />
       </div>
     </section>
 
@@ -152,8 +140,8 @@ export const MobileView = () => (
         <SectionHeader eyebrow={COURSES.eyebrow} title={COURSES.title} layout="mobile" />
         <p className="mt-[32px] text-[16px] leading-[24px] text-[#0B3B73]">{COURSES.text}</p>
         <div className="mt-[34px] grid grid-cols-1 gap-[16px] sm:grid-cols-2">
-          {COURSES.items.map((course, index) => (
-            <CourseCard key={course.title} index={index + 1} {...course} />
+          {COURSES.items.map((course) => (
+            <CourseCard key={course.title} {...course} />
           ))}
         </div>
         <PillButton href={LINKS.preInscricao} fullWidth className={`mt-[32px] ${fullButton}`}>
@@ -189,7 +177,7 @@ export const MobileView = () => (
       </div>
     </section>
 
-    {/* Edital + FAQ */}
+    {/* Edital + Investidores + FAQ */}
     <section id={anchorId(SECTION_IDS.faq, true)} className={`w-full bg-[#0B3B73] ${anchorOffset}`}>
       <div className={`${container} py-[64px]`}>
         <div className="flex flex-col items-center text-center">
@@ -199,7 +187,29 @@ export const MobileView = () => (
             {EDITAL.button}
           </PillButton>
         </div>
-        <h3 className="mt-[38px] text-[24px] font-bold text-white">{FAQ.title}</h3>
+        {/* Nossos Investidores (cards de logo no padrão da LP do Pulsar) */}
+        <div className="flex flex-col items-center">
+          <h2 className="mt-[56px] text-center text-[28px] font-bold leading-[36px] text-white">{INVESTORS.title}</h2>
+          <div className="mt-[32px] flex flex-wrap justify-center gap-[20px]">
+            {INVESTORS.items.map((investor) => (
+              <div
+                key={investor.name}
+                className="relative flex h-[110px] w-[180px] items-center justify-center overflow-hidden rounded-[10px] bg-white p-[16px]"
+              >
+                <div className="relative h-full w-full">
+                  <Image
+                    src={investor.logo}
+                    alt={investor.name}
+                    fill
+                    className="object-contain"
+                    style={{ transform: `scale(${investor.scale ?? 1})` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <h3 className="mt-[56px] text-[24px] font-bold text-white">{FAQ.title}</h3>
         <FaqList items={FAQ.items} className="mt-[14px]" />
         <div className="mt-[38px] flex flex-col items-center text-center">
           <p className="text-[16px] text-white">{FAQ.contactText}</p>

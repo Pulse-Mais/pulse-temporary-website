@@ -1,17 +1,15 @@
 import { PlusSign } from './Icons'
 
 type CourseCardProps = {
-  index: number
   title: string
   duration: string
   details: string[]
   className?: string
 }
 
-export const CourseCard = ({ index, title, duration, details, className = '' }: CourseCardProps) => (
+export const CourseCard = ({ title, duration, details, className = '' }: CourseCardProps) => (
   <div className={`flex flex-col rounded-[24px] bg-[#FFC20E] p-[28px] text-[#0B3B73] ${className}`}>
-    <div className="flex items-center justify-between">
-      <span className="text-[14px] font-semibold">{String(index).padStart(2, '0')}</span>
+    <div className="flex justify-end">
       <PlusSign size={26} color="#0B3B73" />
     </div>
     {/* Altura mínima de 2 linhas, para os detalhes ficarem alinhados entre os cards */}
@@ -20,9 +18,22 @@ export const CourseCard = ({ index, title, duration, details, className = '' }: 
       Duração: {duration}
     </span>
     <div className="mt-[22px] flex flex-col gap-[8px] text-[16px] leading-[22px]">
-      {details.map((line) => (
-        <p key={line}>{line}</p>
-      ))}
+      {details.map((line) => {
+        // Rótulo antes dos dois-pontos (Período, Modalidade, Objetivo) em negrito
+        const sep = line.indexOf(':')
+        return (
+          <p key={line}>
+            {sep > 0 ? (
+              <>
+                <strong className="font-bold">{line.slice(0, sep + 1)}</strong>
+                {line.slice(sep + 1)}
+              </>
+            ) : (
+              line
+            )}
+          </p>
+        )
+      })}
     </div>
   </div>
 )
