@@ -249,7 +249,7 @@ export const FAQ = {
   items: [
     { question: 'A formação é gratuita?', answer: 'Sim. A formação é 100% gratuita.' },
     { question: 'Como são as aulas e os encontros?', answer: 'As aulas acontecem de forma on-line ao vivo às segunda e quarta (turma 1) e terça e quinta (turma 2), das 19h às 21h . Os encontros presenciais são obrigatórios e acontecem aos sábados das 9h às 13h' },
-    { question: 'Ainda posso me inscrever na edição 2027?', answer: 'Sim! As pré-inscrições terminam no dia 11/01/2027' },
+    { question: 'Ainda posso me inscrever na edição 2027?', answer: 'Sim! As pré-inscrições terminam no dia 31/01/2027' },
     { question: 'A formação oferece certificado?', answer: 'Sim e será entregue na formatura' },
   ],
   contactText: 'Ficou com alguma dúvida?',

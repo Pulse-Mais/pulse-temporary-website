@@ -83,8 +83,8 @@ export const FooterDesktop = ({ variant = 'light' }: FooterDesktopProps) => {
               </li>
               <li>
                 <Link href="https://www.youtube.com/@pulsemais/videos" target="_blank" className="flex items-center gap-2">
-                  <Image src="/assents/brand/social-youtube.svg" alt="LinkedIn" width={31} height={31} className="w-[31px] h-[31px]" />
-                  <span className={linkClass}>Youtube</span>
+                  <Image src="/assents/brand/social-youtube.svg" alt="YouTube" width={31} height={31} className="w-[31px] h-[31px]" />
+                  <span className={linkClass}>YouTube</span>
                 </Link>
               </li>
 

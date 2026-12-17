@@ -13,6 +13,10 @@ import { TicketOption } from './_components/TicketOption'
 import { PrivacyNotice } from './_components/PrivacyNotice'
 import { DataSharingTerm } from './_components/DataSharingTerm'
 import { TicketsGridDesktop } from './_components/TicketsGridDesktop'
+import { EventDateLine, EventSignature } from './_components/HeroEventInfo'
+import { NightHighlights } from './_components/NightHighlights'
+import { ImpactStats } from './_components/ImpactStats'
+import { SponsorshipQuotas } from './_components/SponsorshipQuotas'
 import { useState, FormEvent } from 'react'
 
 
@@ -31,11 +35,11 @@ const sponsors = [
 ]
 
 const sponsors2 = [
-  { name: 'sponsor 1', logo: '/assents/logos/Match_IT.png'},
-  { name: 'sponsor 2', logo: '/assents/logos/logo-mz.svg' , scale: 0.6},
-  { name: 'sponsor 3', logo: '/assents/logos/adega-logo.svg', scale: 1.8, scaleDesktop: 1.9 },
-  { name: 'sponsor 4', logo: '/assents/logos/logo-bylou.svg'},
-  { name: 'sponsor 5', logo: '/assents/logos/logo-elias-lima.png'}
+  { name: 'MZ Arena', logo: '/assents/logos/logo-mz.svg' , scale: 0.6},
+  { name: 'MatchIT', logo: '/assents/logos/Match_IT.png'},
+  { name: 'By Lou Catering', logo: '/assents/logos/logo-bylou.svg'},
+  { name: 'Adega Alentejana', logo: '/assents/logos/adega-logo.svg', scale: 1.8, scaleDesktop: 1.9 },
+  { name: 'Elias Lima', logo: '/assents/logos/logo-elias-lima.png'}
   // { name: 'sponsor 5', logo: '/assents/logos/logo-tidesalto.svg'},
   // { name: 'sponsor 6', logo: '/assents/logos/logo-mcio-brasil.png'}
 
@@ -69,7 +73,7 @@ const experiences = [
     ),
     width: 'w-[225px]',
   },
-  { title: 'Talk', text: 'Sobre futuro do trabalho e tecnologia com convidado especial.', width: 'w-[270px]' },
+  { title: 'Talk', text: 'Daniel Dias, 14 ouros paralímpicos, sobre superação e as oportunidades que mudam trajetórias.', width: 'w-[270px]' },
   { title: 'Histórias', text: 'Depoimentos e cases reais de transformação e empregabilidade.', width: 'w-[270px]' },
   {
     title: 'Liderança',
@@ -92,6 +96,25 @@ const tickets = [
     href: getWaLink('Olá, gostaria de comprar o meu ingresso individual no valor de R$1000 para o Pulsar'),
   },
   {
+    name: 'duplo',
+    mobileTitle: 'Duplo',
+    desktopTitle: 'Duplo',
+    subtitle: '2 pessoas',
+    description: 'Ingresso casal (2 pessoas)',
+    ctaText: 'Garantir meu ingresso',
+    price: 'R$ 1.900,00',
+    href: getWaLink('Olá, gostaria de comprar dois ingressos no valor de R$1900 para o Pulsar'),
+  },
+  {
+    name: 'grupo',
+    mobileTitle: 'Grupo',
+    desktopTitle: 'Grupo',
+    subtitle: '4 pessoas',
+    description: 'Ingresso grupo (4 pessoas)',
+    ctaText: 'Garantir meu ingresso',
+    price: 'R$ 3.600,00',
+    href: getWaLink('Olá, gostaria de comprar 4 ingressos para o Pulsar'),
+  },  {
     name: 'mentor',
     mobileTitle: (
       <>
@@ -118,27 +141,7 @@ const tickets = [
     ctaText: 'Garantir meu ingresso',
     price: 'R$ 800,00',
     href: getWaLink('Olá, gostaria de comprar o meu ingresso de doador no valor de R$800 para o Pulsar'),
-  },
-  {
-    name: 'duplo',
-    mobileTitle: 'Duplo',
-    desktopTitle: 'Duplo',
-    subtitle: '2 pessoas',
-    description: 'Ingresso casal (2 pessoas)',
-    ctaText: 'Garantir meu ingresso',
-    price: 'R$ 1.900,00',
-    href: getWaLink('Olá, gostaria de comprar dois ingressos no valor de R$1900 para o Pulsar'),
-  },
-  {
-    name: 'grupo',
-    mobileTitle: 'Grupo',
-    desktopTitle: 'Grupo',
-    subtitle: '4 pessoas',
-    description: 'Ingresso grupo (4 pessoas)',
-    ctaText: 'Garantir meu ingresso',
-    price: 'R$ 3.600',
-    href: getWaLink('Olá, gostaria de comprar 4 ingressos para o Pulsar'),
-  },
+  }
 ]
 
 
@@ -222,7 +225,7 @@ const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
       <main className="md:hidden w-full overflow-x-hidden bg-[#003870]">
       
         {/* Sessão 1 - Hero */}
-        <section className="relative w-full h-[578px] flex flex-col items-center">
+        <section className="relative w-full h-[640px] flex flex-col items-center">
           <div aria-hidden className="absolute inset-x-0 top-0 h-[500px] overflow-hidden">
             <Image
               src="/assents/backgrounds/evento-pulsar-m1.png"
@@ -248,11 +251,13 @@ const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
           <p className="relative mt-[35px] text-center text-[18px] leading-[20px] text-white">
             Que oportunidade alguém abriu  <br />
             para você no início da sua carreira?<br />
-            
+
           </p>
-          <CTAButton variant="gold" href={TICKETS_SECTION_ANCHOR} className="relative mt-[59px]">
+          <EventDateLine layout="mobile" className="mt-[16px]" />
+          <CTAButton variant="gold" href={TICKETS_SECTION_ANCHOR} className="relative mt-[40px]">
             Quero estar no Pulsar
           </CTAButton>
+          <EventSignature layout="mobile" className="mt-[16px]" />
 
           <PlusGold size={103} className="top-[10px] right-[55px]" />
           <PlusGold size={60} className="top-[82px] right-[4px]" />
@@ -327,16 +332,23 @@ const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
               Programação da<br />noite
             </h3>
             <ul className="flex flex-col gap-[16px] text-white text-[15px] leading-[22px]">
-              <li>18h30 | Welcome Cocktail & Conexões Estratégicas</li>
-              <li>19h15 | Abertura</li>
-              <li>19h35 | Talk Exclusivo & Histórias de Impacto</li>
-              <li>21h00 | Mobilização, Encerramento & Networking</li>
+              <li>18h30 | Welcome drink, coquetel e networking guiado</li>
+              <li>20h00 | Abertura, talk com Daniel Dias e histórias dos jovens</li>
+              <li>21h00 | Compromisso Pulsar, mobilização e networking</li>
+              <li>22h30 | Encerramento ao som do sax</li>
             </ul>
           </div>
 
           <PlusGold size={110} className="top-[361px] -right-[42px]" />
           <PlusGold size={98} className="top-[585px] -left-[24px]" />
         </section>
+
+        {/* Sessão 3.1 - Destaques da noite (mobile) */}
+        <WhiteOval radiusTop={160} radiusBottom={160} className="mb-[40px]">
+          <div className="relative px-[16px] pt-[70px] pb-[70px]">
+            <NightHighlights layout="mobile" />
+          </div>
+        </WhiteOval>
 
         {/* Sessão 4 - Data e local */}
         <WhiteOval radiusTop={160} radiusBottom={175}>
@@ -370,6 +382,11 @@ const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
                 </p>
               </li>
             </ul>
+
+            <p className="mt-[20px] px-[24px] text-center text-[14px] font-semibold leading-[18px] tracking-[0.05em] text-[#003870]">
+              Coquetel e bebidas inclusos<br />
+              durante toda a noite.
+            </p>
 
           <iframe
             className="mt-[34px] aspect-video w-[290px] rounded-[20px]"
@@ -445,6 +462,9 @@ const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
             <PlusGold size={66} className="top-[27px] -right-[12px]" />
           </div>
         </section>
+
+        {/* Sessão 5.1 - Impacto histórico (mobile) */}
+        <ImpactStats layout="mobile" className="pb-[84px] px-4" />
 
         {/* Sessão 6 - Depoimentos */}
         <section className="relative flex flex-col items-center mt-[5px] pb-[89px]">
@@ -523,6 +543,9 @@ const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
             </div>
           </div>
         </section>
+
+        {/* Sessão 6.1 - Patrocínio empresarial (mobile) */}
+        <SponsorshipQuotas layout="mobile" className="pb-[89px] px-4" />
 
         {/* Sessao 7.1 - Parceiras do Pulsar mobile */}
         <section className="w-full flex flex-col items-center mt-[5px] pb-[89px] px-4">
@@ -607,11 +630,12 @@ const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
             Que oportunidade alguém abriu <br />
             para você no início da sua carreira?<br />
           </p>
-          
-          
+          <EventDateLine layout="desktop" className="mt-[20px]" />
+
           <CTAButton variant="gold-lg" href={TICKETS_ANCHOR_DESKTOP} className="relative z-20 mt-[50px]">
             Quero estar no Pulsar
           </CTAButton>
+          <EventSignature layout="desktop" className="mt-[20px]" />
 
           <PlusGold size={150} className="top-[60px] right-[10%] opacity-80 z-20" />
           <PlusGold size={100} className="top-[250px] right-[40px] opacity-60 z-20" />
@@ -668,20 +692,25 @@ const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
           </div>
 
             {/* ✨ NOVO: Programação da noite (Desktop) - Ajustado */}
-         <div className="relative mt-[40px] w-full max-w-[820px] mx-auto p-[3px] rounded-[24px] bg-gradient-to-br from-[#FDE08B] via-[#D4AF37] to-[#B38D1E] z-10">
-            <div className="w-full h-full min-h-[344px] rounded-[21px] bg-[#003870] flex flex-col items-center justify-center px-[80px] py-[50px]">
+         <div className="relative mt-[40px] w-full max-w-[960px] mx-auto p-[3px] rounded-[24px] bg-gradient-to-br from-[#FDE08B] via-[#D4AF37] to-[#B38D1E] z-10">
+            <div className="w-full h-full min-h-[344px] rounded-[21px] bg-[#003870] flex flex-col items-center justify-center px-[60px] py-[50px]">
               <h3 className="text-[48px] font-bold leading-[1.2] text-white mb-[35px] text-center">
                 PROGRAMAÇÃO DA NOITE 
               </h3>
               <ul className="flex flex-col gap-[16px] text-white text-[24px] font-normal leading-[1.5] w-fit mx-auto text-left">
-                <li>18h30 | Welcome Cocktail & Conexões Estratégicas</li>
-                <li>19h15 | Abertura</li>
-                <li>19h35 | Talk Exclusivo & Histórias de Impacto</li>
-                <li>21h00 | Mobilização, Encerramento & Networking</li>
+                <li>18h30 | Welcome drink, coquetel e networking guiado</li>
+                <li>20h00 | Abertura, talk com Daniel Dias e histórias dos jovens</li>
+                <li>21h00 | Compromisso Pulsar, mobilização e networking</li>
+                <li>22h30 | Encerramento ao som do sax</li>
               </ul>
             </div>
           </div>
 
+        </section>
+
+        {/* Sessão 3.1 - Destaques da noite (desktop) */}
+        <section className="relative w-full bg-white px-6 py-[100px] mb-[100px]">
+          <NightHighlights layout="desktop" />
         </section>
 
         <section className="relative w-full">
@@ -711,6 +740,10 @@ const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
                 </p>
               </div>
             </div>
+
+            <p className="mt-[30px] text-center text-[20px] font-semibold leading-[26px] text-[#003870]">
+              Coquetel e bebidas inclusos durante toda a noite.
+            </p>
 
             {/* Vídeo do local do evento */}
             <div className="mt-[50px] w-full max-w-[800px] aspect-video overflow-hidden rounded-[24px] shadow-2xl">
@@ -762,6 +795,9 @@ const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
             </CTAButton>
           </div>
         </section>
+
+        {/* Sessão 5.1 - Impacto histórico (Desktop) */}
+        <ImpactStats layout="desktop" className="px-6 pt-[40px] pb-[100px]" />
 
         {/* Sessão 6 - Depoimentos (Desktop) */}
         <section className="relative w-full max-w-[1440px] mx-auto px-6 pt-[60px] pb-[100px]">
@@ -851,6 +887,9 @@ const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
           </div>
         </section>
 
+
+        {/* Sessão 6.1 - Patrocínio empresarial (Desktop) */}
+        <SponsorshipQuotas layout="desktop" className="px-6 pt-[40px] pb-[40px]" />
 
       {/* Sessão 7 - Empresas Parceiras (Desktop) */}
 
