@@ -131,9 +131,9 @@ export const FORMAT = {
   eyebrow: 'Formato do programa',
   title: 'Como funciona na prática',
   items: [
-    { icon: 'monitor', title: '01 · Aulas ao vivo', texts: ['5 cursos de formação técnica e socioemocional.', 'aulas ao vivo segunda e quarta (turma 1) e terça e quinta (turma 2) das 19h às 21h'] },
-    { icon: 'pin', title: '02 · Encontros presenciais', texts: ['7 encontros presenciais aos sábados em diferentes etapas do programa.'] },
-    { icon: 'clock', title: '03 · Mentoria e projeto', texts: ['Mentoria individual com profissionais formados pela Pulse Mais.', 'Projeto prático em grupo para solução de problema real utilizando IA.'] },
+    { icon: 'monitor', title: '01 · Aulas ao vivo', texts: ['· 5 cursos de formação técnica e socioemocional.', '· Aulas ao vivo segunda e quarta (turma 1) e terça e quinta (turma 2) das 19h às 21h'] },
+    { icon: 'pin', title: '02 · Encontros presenciais', texts: ['· 7 encontros presenciais aos sábados em diferentes etapas do programa.'] },
+    { icon: 'clock', title: '03 · Mentoria e projeto', texts: ['· Mentoria individual com profissionais formados pela Pulse Mais.', '· Projeto prático em grupo para solução de problema real utilizando IA.'] },
   ] as { icon: IconName; title: string; texts: string[] }[]
 }
 
